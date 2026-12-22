@@ -37,7 +37,7 @@ const addSampleData = async () => {
                 description: "wireless headphones",
                 price: 45000,
                 stock: 10,
-                category: category.id
+                category: category._id
             },
             {upsert: true, new: true}
         );
