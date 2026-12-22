@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+const connectDB = require("./config/db");
 
 // setup the server
 const app = express();
@@ -9,16 +10,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get('/', (req, res) => {
-    res.send("e-commerce API is running");
-});
+const startServer = async () => {
+    await connectDB();
 
-app.get("/data", (req, res) => {
-    res.send("data route");
-});
+    app.get("/", (req, res) => {
+        res.send("this is ecommerce backend");
+    });
 
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, ()=> {
-    console.log(`server running on port ${PORT}`);
-});
+    app.listen(process.env.PORT, () => {
+        console.log("Server is running..");
+    })
+}
+startServer();
