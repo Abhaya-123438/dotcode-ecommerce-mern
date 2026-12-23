@@ -19,6 +19,6 @@ const startServer = async () => {
 
     app.listen(process.env.PORT, () => {
         console.log("Server is running..");
-    })
+    });
 }
 startServer();

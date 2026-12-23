@@ -22,7 +22,7 @@ const addSampleData = async () => {
             {name: "laptop"},
             {
                 name: "laptop",
-                descriptio: "gaming laptop",
+                description: "gaming laptop",
                 price: 40000,
                 stock: 10,
                 category: category.id
