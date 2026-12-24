@@ -1,55 +1,60 @@
 require("dotenv").config();
 
-const mongoose = require("mongoose");
+const mongoose = require("mongoose")
 
-const Category = require("./models/Category");
-const Product = require("./models/Product");
+const Category = require('./models/Category')
+const Product = require('./models/Product')
 
 const addSampleData = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI);
-        console.log("mongoDB connected");
+        await mongoose.connect(process.env.MONGO_URI)
+        console.log("mongodb connected");
 
         // create a category
         const category = await Category.findOneAndUpdate(
-            {name: "Electronics"},
-            {name: "Electronics", description: "electronic product"},
-            {upsert: true, new: true}
+            { name: "Electronics" },
+            { name: "Electronics", description: "Electronic Product" },
+            { upsert: true, new: true }
         );
 
         // create a product
         await Product.findOneAndUpdate(
-            {name: "laptop"},
+            { name: "laptop" },
             {
                 name: "laptop",
-                description: "gaming laptop",
-                price: 40000,
+                description: "Gaming laptop",
+                price: 45000,
                 stock: 10,
-                category: category.id
+                image: "https://placehold.co/400x300?text=Laptop",
+                category: category._id
             },
-            {upsert: true, new: true}
-        );
+            { upsert: true, new: true }
+        )
 
         await Product.findOneAndUpdate(
-            {name: "headphones"},
+            { name: "headphones" },
             {
                 name: "headphones",
                 description: "wireless headphones",
-                price: 45000,
+                price: 2500,
                 stock: 10,
+                image: "https://placehold.co/400x300?text=Headphones",
                 category: category._id
             },
-            {upsert: true, new: true}
-        );
+            { upsert: true, new: true }
+        )
 
-        console.log('dummy data added...')
+        console.log("dummy data added....")
 
         // get all files
-        const products = await Product.find();
-        console.log(products);
-    } catch(error) {
+        const Products = await Product.find()
+        console.log(Products);
+    }
+
+    catch (error) {
         console.log(error.message)
-    } finally {
+    }
+    finally {
         await mongoose.disconnect()
     }
 }

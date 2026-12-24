@@ -1,55 +1,58 @@
-const mongoose = require("mongoose");
+const mongoose  = require('mongoose')
 
 const orderSchema = new mongoose.Schema(
     {
-        userId: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "User",
-            required: true
+        userId : {
+            type : mongoose.Schema.Types.ObjectId,
+            ref : "User",
+            required : true
         },
-        product: [
+
+        products : [
             {
-                productId: {
-                    type: mongoose.Schema.Types.ObjectId,
-                    ref: "Product",
-                    required: true
+                productId : {
+                    type : mongoose.Schema.Types.ObjectId,
+                    ref : "Product",
+                    required : true
                 },
-                name: {
-                    type: String,
+
+                name : String,
+
+                quantity : {
+                    type : Number,
+                    required : true,
+                    min : 0
                 },
-                quantity: {
-                    type: Number,
-                    required: true,
-                    min: 0
-                },
-                price: {
-                    type: Number,
-                    required: true,
-                    min: 0
+
+                price :{
+                    type : Number,
+                    required : true,
+                    min : 0
                 }
             }
         ],
-        totalAmount: {
-            type: Number,
-            required: true,
-            min: 0
+
+        totalAmount : {
+            type : Number,
+            required : true,
+            min : 0
         },
-        paymentStatus: {
+
+        paymentStatus : {
             type: String,
-            enum: ["pending", "paid", "failed"],
-            default: "pending"
+            enum : ["pending", "paid", "failed"],
+            default :"pending"
         },
-        orderStatus: {
+
+        orderStatus : {
             type: String,
-            enum: ["placed", "packaging", "shipped", "delivered", "cancel"],
-            default: "placed"
+            enum : ["placed","packageing", "shipped", "delivered", "cancelled"],
+            default : "placed"
         }
     },
-    { 
-        timestamps: true
-    }
-);
+    { timestamps : true }
+)
 
-const Order = mongoose.model("Order", orderSchema);
+const Order = mongoose.model("Order", orderSchema)
 
-module.exports = Order;
+module.exports = Order

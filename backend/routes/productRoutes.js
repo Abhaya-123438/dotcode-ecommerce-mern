@@ -1,23 +1,31 @@
-const express = require("express");
-const router = express.Router();
+const express = require('express')
+const router = express.Router()
 
 const {
     getAllProducts,
-    createProducts,
     getSingleProduct,
-    updateSingleProduct,
+    createProduct,
+    updateProduct,
     deleteProduct
-} = require("../controllers/productController");
+} = require('../controllers/productController')
+const { protect, adminOnly } = require('../middleware/authMiddleware')
 
-// get all products routes
-router.get("/", getAllProducts);
-//craete products
-router.post("/create", createProducts);
-// get single product by id
-router.get("/getbyid/:id", getSingleProduct);
-// update single product
-router.put("/update/:id", updateSingleProduct);
-// delete single product
-router.delete("/delete/:id", deleteProduct);
+// get all products route
+router.get('/', getAllProducts)
 
-module.exports = router;
+// get one product by its id  -> /api/products/:id
+router.get('/:id', getSingleProduct)
+
+// add a new product (only admin)
+router.post('/', protect, adminOnly, createProduct)
+
+// update a product by its id (only admin)
+router.put('/:id', protect, adminOnly, updateProduct)
+
+// delete a product by its id (only admin)
+router.delete('/:id', protect, adminOnly, deleteProduct)
+
+
+// NOTE : earlier we were exporting getAllProducts here by mistake,
+// we have to export the router, not the controller function
+module.exports = router

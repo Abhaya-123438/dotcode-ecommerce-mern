@@ -1,124 +1,161 @@
-const Product = require("../models/Product");
+const Product = require('../models/Product')
 
-// get all products
-const getAllProducts = async (req, res) => {
-    try {
-        const products = await Product.find();
+// get all products 
+const getAllProducts = async(req, res) => {
+    try{
+            // populate will replace the category id with the full category details
+            const products = await Product.find().populate("category")
 
-        res.status(200).json(
-            {
-                success: true,
-                count: products.length,
-                data: products
-            }
-        );
-    } catch (error) {
+            res.status(200).json(
+                {
+                    success : true,
+                    data : products
+                   
+                }
+            )
+    }
+    catch(error) {
         res.status(500).json(
             {
-                success: false,
-                message: error.message
+                success : false,
+                message : error.message
             }
-        );
+        )
     }
-};
-
-// create product
-const createProducts = async (req, res) => {
-    try {
-        const { name, description, price, stock, category } = req.body;
-
-        const newProduct = await Product.create({
-            name, description, price, stock, category
-        });
-
-        res.status(201).json({
-            success: true,
-            message: "product created successfully",
-            data: newProduct
-        });
-    } catch (error) {
-        res.status(500).json(
-            {
-                success: false,
-                message: error.message
-            }
-        );
-    }
-};
+}
 
 // get single product
 const getSingleProduct = async (req, res) => {
     try {
-        const { id } = req.params;
+        // id comes from the url  ex: /api/products/12345
+        const id = req.params.id
 
-        const product = await Product.findById(id);
+        const product = await Product.findById(id).populate("category")
+
+        // if no product found with this id
+        if (!product) {
+            return res.status(404).json({
+                success : false,
+                message : "Product not found"
+            })
+        }
 
         res.status(200).json({
-            success: true,
-            data: product
-        });
-    } catch (error) {
-        res.status(500).json(
-            {
-                success: false,
-                message: error.message
-            }
-        );
+            success : true,
+            data : product
+        })
     }
-};
-
-// update single product
-const updateSingleProduct = async (req, res) => {
-    try {
-        const { id } = req.params;
-        const { name, description, price, stock } = req.body;
-
-        const product = await Product.findById(id);
-
-        product.name = name || product.name;
-        product.description = description || product.description;
-        product.price = price || product.price;
-        product.stock = stock || product.stock;
-
-        await product.save();
-
-        res.status(200).json({
-            success: true,
-            message: "updated successfully",
-            data: product
-        });
-    } catch (error) {
+    catch (error) {
         res.status(500).json({
-            success: true,
-            message: error.message
-        });
+            success : false,
+            message : error.message
+        })
     }
-};
+}
 
-// delete product by id
+// create product
+const createProduct = async (req, res) => {
+    try {
+        // all the product details will come in the body (from postman / frontend)
+        const { name, description, price, stock, image, category } = req.body
+
+        // simple check so that we dont save empty products
+        if (!name || !description || !price || !image || !category) {
+            return res.status(400).json({
+                success : false,
+                message : "Please fill all the required fields"
+            })
+        }
+
+        const product = await Product.create({
+            name,
+            description,
+            price,
+            stock,
+            image,
+            category
+        })
+
+        // 201 means something new is created
+        res.status(201).json({
+            success : true,
+            message : "Product created successfully",
+            data : product
+        })
+    }
+    catch (error) {
+        res.status(500).json({
+            success : false,
+            message : error.message
+        })
+    }
+}
+
+// update product
+const updateProduct = async (req, res) => {
+    try {
+        const id = req.params.id
+
+        // new : true  -> gives us the updated product back (not the old one)
+        // runValidators : true -> checks the model rules again (like price min 0)
+        const product = await Product.findByIdAndUpdate(id, req.body, {
+            new : true,
+            runValidators : true
+        })
+
+        if (!product) {
+            return res.status(404).json({
+                success : false,
+                message : "Product not found"
+            })
+        }
+
+        res.status(200).json({
+            success : true,
+            message : "Product updated successfully",
+            data : product
+        })
+    }
+    catch (error) {
+        res.status(500).json({
+            success : false,
+            message : error.message
+        })
+    }
+}
+
+
+// delete product
 const deleteProduct = async (req, res) => {
     try {
-        const { id } = req.params;
-        const product = await Product.findByIdAndDelete(id);
+        const id = req.params.id
+
+        const product = await Product.findByIdAndDelete(id)
+
+        if (!product) {
+            return res.status(404).json({
+                success : false,
+                message : "Product not found"
+            })
+        }
 
         res.status(200).json({
-            success: true,
-            message: "Product deleted successfully",
-            data: product
-        });
-
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
+            success : true,
+            message : "Product deleted successfully"
+        })
     }
-};
+    catch (error) {
+        res.status(500).json({
+            success : false,
+            message : error.message
+        })
+    }
+}
 
 module.exports = {
     getAllProducts,
-    createProducts,
     getSingleProduct,
-    updateSingleProduct,
+    createProduct,
+    updateProduct,
     deleteProduct
-};
+}
