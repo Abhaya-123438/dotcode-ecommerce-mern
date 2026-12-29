@@ -7,27 +7,33 @@ const UserSchema = new mongoose.Schema(
             required: true,
         },
 
+        // email is not required, because a mobile login user has no email
+        // sparse : true -> unique is checked only for users who have an email
+        email: {
+            type: String,
+            unique: true,
+            sparse: true,
+            lowercase: true
+        },
+
         phone: {
             type : String,
             unique: true,
             sparse: true
         },
 
-        firebase: {
+        // id is given by firebase
+        firebaseUid: {
             type: String,
             unique: true,
             spare: true
         },
-        email: {
-            type: String,
-            required: true,
-            unique: true,
-            lowercase: true
-        },
 
         password: {
             type: String,
-            required: true,
+            // not required because firebase keeps the password of firebase users
+            // password will not come in normal queries, we have to ask for it with .select("+password")
+            select: false
         },
 
         role: {

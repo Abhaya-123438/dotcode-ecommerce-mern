@@ -42,6 +42,13 @@ const orderSchema = new mongoose.Schema(
             type: String
         },
 
+        paymentMethod : {
+            type: String,
+            enum: ["cod", "online"],
+            default: "cod"
+        },
+
+        // these 2 are filled only for online payment 
         razorpayOrderId: String,
         razorpayOrderId: String,
 
@@ -53,7 +60,7 @@ const orderSchema = new mongoose.Schema(
 
         orderStatus : {
             type: String,
-            enum : ["placed","packageing", "shipped", "delivered", "cancelled"],
+            enum : ["placed","packaging", "shipped", "delivered", "cancelled"],
             default : "placed"
         }
     },

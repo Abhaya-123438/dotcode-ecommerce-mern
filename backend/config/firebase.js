@@ -7,5 +7,4 @@ initializeApp({ projectId : process.env.FIREBASE_PROJECT_ID })
 
 const firebaseAuth = getAuth()
 
-
 module.exports = firebaseAuth
