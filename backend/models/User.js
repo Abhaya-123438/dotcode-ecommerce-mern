@@ -1,37 +1,45 @@
-const mongoose = require('mongoose')
+const mongoose = require("mongoose")
 
-const userSchema = new mongoose.Schema(
+const UserSchema = new mongoose.Schema(
     {
-        name : {
-            type : String,
+        name: {
+            type: String,
             required: true,
         },
 
-        email : {
+        phone: {
             type : String,
-            required : true,
-            unique : true,
-            lowercase : true,
+            unique: true,
+            sparse: true
         },
 
-        password : {
-            type : String,
-            required : true,
-            // password will not come in normal queries, we have to ask for it with .select("+password")
-            select : false
+        firebase: {
+            type: String,
+            unique: true,
+            spare: true
+        },
+        email: {
+            type: String,
+            required: true,
+            unique: true,
+            lowercase: true
         },
 
-        role :{
-            type : String,
-            enum : ["user", "admin"],
-            default : "user"
+        password: {
+            type: String,
+            required: true,
+        },
+
+        role: {
+            type: String,
+            enum: ["User", "Admin"],
+            default: "User"
         }
     },
-   {
-     timestamps: true
-   }
+    {
+        timestamps: true
+    }
 )
-
-const User = mongoose.model("User", userSchema)
+const User = mongoose.model("User", UserSchema)
 
 module.exports = User;
